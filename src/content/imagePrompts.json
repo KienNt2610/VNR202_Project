@@ -1,0 +1,24 @@
+{
+  "_meta": {
+    "howItWorks": "Đặt ảnh PNG/JPG đúng TÊN FILE vào /public/characters hoặc /public/backgrounds — game tự ưu tiên dùng ảnh đó, không cần sửa code. Nếu không có, game dùng SVG dự phòng.",
+    "characterStyle": "CHIBI cartoon dễ thương: full-body, đầu to thân nhỏ, nét viền đậm rõ, tô màu phẳng + cel shading nhẹ, biểu cảm thân thiện, nền trong suốt (transparent PNG). Tỉ lệ dọc ~ 3:4.",
+    "backgroundStyle": "TẢ THỰC như ảnh tư liệu: ảnh chụp/CGI photorealistic, đúng giai đoạn 1975–1981, film grain, có thể trắng-đen hoặc màu trầm, KHÔNG vật thể hiện đại, KHÔNG chữ. Tỉ lệ ngang 16:9.",
+    "backgroundSourcing": "Ảnh nền tả thực nên dùng: (a) ảnh AI tạo theo prompt bên dưới, hoặc (b) ảnh PUBLIC-DOMAIN / có giấy phép phù hợp (vd Wikimedia Commons). Tránh dùng ảnh báo chí có bản quyền."
+  },
+  "characters": [
+    { "file": "characters/alex.png", "prompt": "Cute chibi cartoon, full body, big head small body, bold clean outlines, soft cel shading, friendly smile, 1980 international journalist, beige trench coat, press camera around neck, transparent background, wholesome, no text" },
+    { "file": "characters/vn_official.png", "prompt": "Cute chibi cartoon, full body, big head small body, bold outlines, soft cel shading, calm friendly Vietnamese diplomat 1979, neat dark suit, white shirt, transparent background, wholesome, no text" },
+    { "file": "characters/border_officer.png", "prompt": "Cute chibi cartoon, full body, big head small body, bold outlines, soft cel shading, friendly young Vietnamese soldier 1979, green uniform, green pith/steel helmet with small red star, brown boots, holding helmet, transparent background, wholesome, no text" },
+    { "file": "characters/khmer_survivor.png", "prompt": "Cute chibi cartoon, full body, big head small body, bold outlines, soft cel shading, gentle Cambodian villager 1979, plain dark shirt, checkered krama scarf, hopeful expression, transparent background, respectful, no text" },
+    { "file": "characters/un_diplomat.png", "prompt": "Cute chibi cartoon, full body, big head small body, bold outlines, soft cel shading, friendly UN diplomat 1980, grey suit, glasses, tie, transparent background, wholesome, no text" }
+  ],
+  "backgrounds": [
+    { "file": "backgrounds/newsroom.jpg", "prompt": "Photorealistic 1980 international newsroom at night, typewriters, stacks of newspapers, teletype machines, warm desk lamps, film grain, period accurate, no modern technology, no text, 16:9" },
+    { "file": "backgrounds/border.jpg", "prompt": "Photorealistic 1978 Vietnam southwest border, dry fields and treeline at dusk, watchtower, period military atmosphere, documentary film grain, no modern objects, no text, 16:9" },
+    { "file": "backgrounds/phnompenh.jpg", "prompt": "Photorealistic January 1979 Phnom Penh, empty boulevards at dawn, liberation atmosphere, documentary black-and-white film grain, historically respectful, no graphic content, no text, 16:9" },
+    { "file": "backgrounds/north_border.jpg", "prompt": "Photorealistic 1979 northern Vietnam mountainous border (Lai Chau–Quang Ninh), misty ridges, cold light, documentary film grain, period accurate, no text, 16:9" },
+    { "file": "backgrounds/un.jpg", "prompt": "Photorealistic 1980 United Nations general assembly hall interior, rows of delegate desks, neutral lighting, documentary photo, no logos, no text, 16:9" },
+    { "file": "backgrounds/court.jpg", "prompt": "Photorealistic solemn courtroom / classical hall with columns, dramatic overhead light, scales-of-justice mood, muted color, film grain, no text, 16:9" },
+    { "file": "backgrounds/menu.jpg", "prompt": "Photorealistic warm sunset over a river with floating lanterns and distant mountains, Vietnamese atmosphere, cinematic, film grain, no text, 16:9 (title-screen background)" }
+  ]
+}

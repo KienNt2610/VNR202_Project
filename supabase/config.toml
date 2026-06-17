@@ -1,0 +1,6 @@
+# Minimal Supabase CLI config. Run `supabase link --project-ref <ref>` then
+# `supabase db push` to apply migrations to your hosted project.
+project_id = "operation-truth"
+
+[db]
+major_version = 15

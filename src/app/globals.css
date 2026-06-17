@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 38 30% 10%;
+  --foreground: 40 30% 90%;
+  --card: 36 24% 14%;
+  --card-foreground: 40 30% 92%;
+  --primary: 43 60% 52%;        /* folder gold */
+  --primary-foreground: 36 40% 10%;
+  --secondary: 36 20% 22%;
+  --secondary-foreground: 40 30% 90%;
+  --muted: 36 16% 24%;
+  --muted-foreground: 40 12% 65%;
+  --accent: 0 60% 42%;          /* classified red */
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 38 18% 30%;
+  --input: 38 18% 30%;
+  --ring: 43 60% 52%;
+  --radius: 0.4rem;
+}
+
+* { border-color: hsl(var(--border)); }
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(0,0,0,0.35), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+  font-feature-settings: "liga" 1;
+}
+
+/* Classified-document texture utilities */
+.paper {
+  background: #e8e0cf;
+  color: #1c1a17;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+.dossier {
+  background:
+    linear-gradient(135deg, rgba(0,0,0,0.04), transparent),
+    #ece4d2;
+  color: #20180f;
+}
+.stamp {
+  color: hsl(var(--accent));
+  border: 3px solid hsl(var(--accent));
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  transform: rotate(-12deg);
+  font-weight: 800;
+  opacity: 0.85;
+}
+.scanline::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,0.06) 0px, rgba(0,0,0,0.06) 1px, transparent 1px, transparent 4px);
+}
+.text-classified { color: hsl(var(--accent)); }

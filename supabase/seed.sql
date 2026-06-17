@@ -1,0 +1,7 @@
+-- Optional seed data for local development.
+-- NOTE: real profiles are created automatically by the on_auth_user_created
+-- trigger when a user signs up. Seed demo leaderboard rows only in a LOCAL
+-- database (these reference auth.users which must exist first).
+-- Example (run after creating test auth users):
+-- insert into public.scores (user_id, history, investigation, diplomacy)
+-- values ('<uuid>', 80, 60, 70) on conflict (user_id) do nothing;

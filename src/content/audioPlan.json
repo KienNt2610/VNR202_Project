@@ -1,0 +1,15 @@
+{
+  "_meta": {
+    "note": "Nhạc KHÔNG LỜI, thả .mp3 đúng tên vào /public/audio. Thiếu file => im lặng. Chi tiết: docs/AUDIO.md.",
+    "autoplay": "Trình duyệt chỉ cho phát sau tương tác đầu tiên của người dùng.",
+    "control": "Nút loa + thanh âm lượng ở góc dưới-phải mọi màn hình."
+  },
+  "cues": [
+    { "file": "audio/menu.mp3", "context": "Menu / bản đồ", "mood": "trầm lắng, trang nghiêm" },
+    { "file": "audio/story.mp3", "context": "Kể chuyện", "mood": "nhẹ, hồi hộp" },
+    { "file": "audio/investigation.mp3", "context": "Điều tra / kiểm chứng", "mood": "kịch tính, căng thẳng" },
+    { "file": "audio/battle.mp3", "context": "Chặng giao tranh (4,5,6)", "mood": "hùng tráng, khốc liệt, dồn dập" },
+    { "file": "audio/debate.mp3", "context": "Tranh biện", "mood": "căng, tăng tiến" },
+    { "file": "audio/court.mp3", "context": "Phiên tòa", "mood": "nặng nề, quyết đoán, sử thi" }
+  ]
+}
