@@ -120,9 +120,12 @@ export const FACTCHECK: FactCheckItem[] = [
 
 // ── DEBATE PROMPTS (Debate Arena) ───────────────────────────
 export const DEBATE_PROMPTS: DebatePrompt[] = [
-  { id: "d_why_cambodia", question: "Vì sao quân tình nguyện Việt Nam có mặt ở Campuchia?", keyEvidenceIds: ["e_dietchung_testimony", "e_tongtiencong_1278", "e_volunteer_army", "e_treaty_1979", "e_article51"], source: "GT tr.248–249" },
-  { id: "d_selfdefense", question: "Hành động của Việt Nam có phải là chính nghĩa và tự vệ chính đáng không?", keyEvidenceIds: ["e_thochu", "e_negotiation_offers", "e_article51", "e_phnompenh_liberation"], source: "GT tr.249" },
-  { id: "d_two_wars", question: "Vì sao Việt Nam phải tiến hành đồng thời hai cuộc chiến tranh bảo vệ biên giới?", keyEvidenceIds: ["e_border_attacks", "e_tongtiencong_1278", "e_china_aid_cut", "e_north_border_war"], source: "GT tr.248–250" },
+  { id: "d_r1", question: "Việt Nam tự ý đưa quân sang nước khác — đó rõ ràng là hành động xâm lược!", keyEvidenceIds: ["e_dietchung_testimony", "e_tongtiencong_1278", "e_volunteer_army", "e_article51"], source: "GT tr.248–249" },
+  { id: "d_r2", question: "Trước đó biên giới vốn yên bình; chính Việt Nam mới là bên khơi mào xung đột.", keyEvidenceIds: ["e_thochu", "e_border_attacks", "e_tongtiencong_1278"], source: "GT tr.248–249" },
+  { id: "d_r3", question: "Việt Nam chưa bao giờ thực lòng muốn hòa bình, chỉ muốn dùng vũ lực.", keyEvidenceIds: ["e_negotiation_offers", "e_tongtiencong_1278"], source: "GT tr.249" },
+  { id: "d_r4", question: "Hành động này chẳng dựa trên bất kỳ cơ sở pháp lý quốc tế nào.", keyEvidenceIds: ["e_article51", "e_treaty_1979"], source: "GT tr.249" },
+  { id: "d_r5", question: "Quân đội Việt Nam ở lại Campuchia chẳng qua là chiếm đóng.", keyEvidenceIds: ["e_treaty_1979", "e_phnompenh_liberation", "e_dietchung_testimony"], source: "GT tr.249" },
+  { id: "d_r6", question: "Việt Nam bị cô lập, cấm vận là do tự mình gây ra, không liên quan thế lực bên ngoài.", keyEvidenceIds: ["e_embargo", "e_china_aid_cut"], source: "GT tr.250–251" },
 ];
 
 // ── FINAL HISTORICAL COURT QUESTIONS ────────────────────────

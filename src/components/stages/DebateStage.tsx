@@ -1,64 +1,80 @@
 "use client";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { DEBATE_PROMPTS, EVIDENCE, evidenceById } from "@/content/history";
 import { scoreDebate } from "@/lib/scoring";
-import { shuffle } from "@/lib/utils";
 import { useGameStore } from "@/store/gameStore";
-import { useAuth } from "@/hooks/useAuth";
-import { findOrCreateMatch, submitDebateResult } from "@/lib/services/gameService";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { EvidenceCard } from "@/components/game/EvidenceCard";
 import { POINTS } from "@/lib/constants";
+import { Swords, CheckCircle2, XCircle } from "lucide-react";
 
-export function DebateStage({ promptId, onComplete }: { promptId: string; onComplete: () => void }) {
-  const { configured } = useAuth();
+// Chơi đơn — nhiều HIỆP phản biện liên tiếp với một nhà báo hoài nghi (do máy mô phỏng).
+export function DebateStage({ onComplete }: { promptId?: string; onComplete: () => void }) {
+  const rounds = DEBATE_PROMPTS;
   const ownedIds = useGameStore((s) => s.evidence);
   const { recordDebateWin, addScore, checkAchievements } = useGameStore();
-  const prompt = DEBATE_PROMPTS.find((p) => p.id === promptId) ?? DEBATE_PROMPTS[0];
+
+  const [ri, setRi] = useState(0);
   const [selected, setSelected] = useState<string[]>([]);
   const [result, setResult] = useState<null | { you: number; opp: number; win: boolean }>(null);
-  const [matching, setMatching] = useState(false);
-  const [matchInfo, setMatchInfo] = useState("");
+  const [wins, setWins] = useState(0);
+  const [finished, setFinished] = useState(false);
+
+  const prompt = rounds[ri];
+  const oppScore = useMemo(() => scoreDebate(prompt.id, prompt.keyEvidenceIds.slice(0, 1)).score, [prompt]);
+  const breakdown = scoreDebate(prompt.id, selected);
 
   function toggle(id: string) {
-    if (!ownedIds.includes(id)) return;
+    if (!ownedIds.includes(id) || result) return;
     setSelected((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
   }
-  async function submit() {
-    setMatching(true);
-    let oppPick: string[];
-    if (configured) {
-      const match = await findOrCreateMatch(prompt.id);
-      setMatchInfo(match?.status === "active" ? "Đã ghép cặp với đối thủ!" : "Đang chờ đối thủ — tạm đấu với AI.");
-      const me = scoreDebate(prompt.id, selected);
-      if (match?.id) await submitDebateResult(match.id, selected, me);
-    } else setMatchInfo("Chế độ ngoại tuyến — đối thủ AI.");
-    oppPick = shuffle(prompt.keyEvidenceIds).slice(0, Math.max(2, prompt.keyEvidenceIds.length - 1));
-    const you = scoreDebate(prompt.id, selected).score;
-    const opp = scoreDebate(prompt.id, oppPick).score;
-    const win = you >= opp;
-    setResult({ you, opp, win });
-    if (win) { recordDebateWin(); addScore("diplomacy", POINTS.debateWin); } else addScore("diplomacy", 8);
-    checkAchievements();
-    setMatching(false);
+  function submit() {
+    const you = breakdown.score;
+    const win = you >= oppScore && you > 0;
+    setResult({ you, opp: oppScore, win });
+    if (win) { setWins((w) => w + 1); addScore("diplomacy", 10); } else addScore("diplomacy", 3);
   }
-  const breakdown = scoreDebate(prompt.id, selected);
+  function next() {
+    const isLast = ri + 1 >= rounds.length;
+    if (!isLast) { setRi(ri + 1); setSelected([]); setResult(null); return; }
+    const totalWins = wins; // wins đã cộng ở submit
+    if (totalWins >= Math.ceil(rounds.length / 2)) { recordDebateWin(); addScore("diplomacy", POINTS.debateWin); }
+    checkAchievements();
+    setFinished(true);
+  }
+
+  if (finished) {
+    const overall = wins >= Math.ceil(rounds.length / 2);
+    return (
+      <Card className={overall ? "border-teletype" : "border-folder"}><CardContent className="space-y-3 pt-6 text-center">
+        <Swords className={`mx-auto h-10 w-10 ${overall ? "text-teletype" : "text-folder"}`} />
+        <h3 className="font-mono text-xl font-bold">{overall ? "🏆 Bạn đã thắng cuộc tranh biện!" : "Cuộc tranh biện kết thúc"}</h3>
+        <p className="text-muted-foreground">Thắng {wins}/{rounds.length} hiệp phản biện.</p>
+        <Button size="lg" onClick={onComplete}>Tiếp tục →</Button>
+      </CardContent></Card>
+    );
+  }
 
   return (
     <div className="space-y-4">
-      <Card><CardHeader><CardTitle className="font-serif text-lg">{prompt.question}</CardTitle></CardHeader>
+      <div className="flex items-center gap-2">
+        <Badge variant="classified"><Swords className="mr-1 h-3 w-3" />Hiệp {ri + 1}/{rounds.length}</Badge>
+        <Badge variant="secondary">Đã thắng: {wins}</Badge>
+      </div>
+
+      <Card><CardHeader>
+        <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-destructive">Luận điệu của nhà báo hoài nghi:</div>
+        <CardTitle className="font-serif text-lg">“{prompt.question}”</CardTitle>
+      </CardHeader>
         <CardContent>
-          <div className="mb-1 flex items-center gap-2">
-            <Badge variant="secondary">{configured ? "PvP trực tuyến" : "Ngoại tuyến (AI)"}</Badge>
-            <span className="text-xs text-muted-foreground">Chấm theo: chính xác · đầy đủ · logic. ({prompt.source})</span>
-          </div>
+          <p className="mb-2 text-sm text-muted-foreground">Chọn các chứng cứ tạo nên lập luận phản bác chính xác và đầy đủ. <span className="font-mono text-xs">({prompt.source})</span></p>
           <div className="flex flex-wrap gap-4 text-sm">
             <span>Chính xác: <b className="text-teletype">{breakdown.accuracy}%</b></span>
             <span>Đầy đủ: <b className="text-folder">{breakdown.completeness}%</b></span>
             <span>Logic: <b className="text-primary">{breakdown.logic}%</b></span>
-            <span className="ml-auto">Dự kiến: <b className="text-primary">{breakdown.score}</b></span>
+            <span className="ml-auto">Điểm: <b className="text-primary">{breakdown.score}</b></span>
           </div>
         </CardContent>
       </Card>
@@ -70,25 +86,22 @@ export function DebateStage({ promptId, onComplete }: { promptId: string; onComp
               <EvidenceCard key={e.id} evidence={e} owned={ownedIds.includes(e.id)} selected={selected.includes(e.id)} onClick={() => toggle(e.id)} />
             ))}
           </div>
-          <Button size="lg" disabled={selected.length === 0 || matching} onClick={submit}>
-            {matching ? "Đang ghép cặp…" : "Trình bày lập luận"}
-          </Button>
+          <Button size="lg" disabled={selected.length === 0} onClick={submit}>Phản bác</Button>
         </>
       ) : (
         <Card className={result.win ? "border-teletype" : "border-destructive"}><CardContent className="space-y-3 pt-6">
-          <h3 className="font-mono text-xl font-bold">{result.win ? "🏆 BẠN THẮNG!" : "Bạn thua hiệp này"}</h3>
-          <p className="text-sm text-muted-foreground">{matchInfo}</p>
-          <div className="flex gap-6 font-mono"><span>Bạn: <b className="text-primary">{result.you}</b></span><span>Đối thủ: <b>{result.opp}</b></span></div>
+          <h3 className={`flex items-center gap-2 font-bold ${result.win ? "text-teletype" : "text-destructive"}`}>
+            {result.win ? <CheckCircle2 className="h-5 w-5" /> : <XCircle className="h-5 w-5" />}
+            {result.win ? "Bạn phản bác thuyết phục hơn!" : "Lập luận chưa đủ sức nặng cho hiệp này"}
+          </h3>
+          <div className="flex gap-6 font-mono"><span>Bạn: <b className="text-primary">{result.you}</b></span><span>Nhà báo hoài nghi: <b>{result.opp}</b></span></div>
           <div>
-            <p className="text-sm font-semibold">Lập luận chuẩn gồm:</p>
+            <p className="text-sm font-semibold">Lập luận phản bác chuẩn gồm:</p>
             <ul className="mt-1 list-disc pl-5 text-sm text-muted-foreground">
               {prompt.keyEvidenceIds.map((id) => <li key={id}>{evidenceById(id)?.title}</li>)}
             </ul>
           </div>
-          <div className="flex gap-2">
-            {!result.win && <Button variant="outline" onClick={() => { setResult(null); setSelected([]); }}>Thử lại</Button>}
-            <Button size="lg" onClick={onComplete}>Tiếp tục →</Button>
-          </div>
+          <Button size="lg" onClick={next}>{ri + 1 >= rounds.length ? "Kết thúc tranh biện →" : "Hiệp tiếp theo →"}</Button>
         </CardContent></Card>
       )}
     </div>

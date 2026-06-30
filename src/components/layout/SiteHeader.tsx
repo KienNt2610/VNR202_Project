@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { APP_NAME, APP_SUBTITLE } from "@/lib/constants";
-import { Trophy, Award, FileSearch, Home, Map } from "lucide-react";
+import { Award, FileSearch, Home, Map } from "lucide-react";
 
 export function SiteHeader() {
   return (
@@ -17,7 +17,6 @@ export function SiteHeader() {
         <nav className="flex items-center gap-1 text-sm">
           <Link href="/" className="flex items-center gap-1 rounded px-3 py-1.5 hover:bg-secondary"><Home className="h-4 w-4" /><span className="hidden sm:inline">Trang chủ</span></Link>
           <Link href="/play" className="flex items-center gap-1 rounded px-3 py-1.5 hover:bg-secondary"><Map className="h-4 w-4" /><span className="hidden sm:inline">Chiến dịch</span></Link>
-          <Link href="/leaderboard" className="flex items-center gap-1 rounded px-3 py-1.5 hover:bg-secondary"><Trophy className="h-4 w-4" /><span className="hidden sm:inline">Xếp hạng</span></Link>
           <Link href="/achievements" className="flex items-center gap-1 rounded px-3 py-1.5 hover:bg-secondary"><Award className="h-4 w-4" /><span className="hidden sm:inline">Thành tích</span></Link>
         </nav>
       </div>

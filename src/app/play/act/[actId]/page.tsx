@@ -142,7 +142,7 @@ export default function ActRunnerPage() {
               <div className="flex flex-wrap justify-center gap-2">
                 {courtEnding !== "true" && <Button size="lg" onClick={() => router.push(`/play/act/${act.id}`)}>Thử lại Phiên tòa</Button>}
                 <Button size="lg" variant="outline" onClick={() => router.push("/play/speedrun")}>Thử Speedrun →</Button>
-                <Button size="lg" variant="ghost" onClick={() => router.push("/leaderboard")}>Bảng xếp hạng</Button>
+                <Button size="lg" variant="ghost" onClick={() => router.push("/")}>Về menu</Button>
               </div>
             </CardContent></Card>
           ) : (
